@@ -1,0 +1,89 @@
+{
+  "project": "LedgerPeer",
+  "purpose": "L1 zero-key judge-mode benchmark snapshots, generated from live You.com Finance Research API (deep)",
+  "endpoint": "POST https://api.you.com/v1/finance_research",
+  "generated_at": "2026-12-27 01:39:37 CST (UTC+8)",
+  "response_shape": "Each file is the raw API response: {output: {content (markdown with [[n]] citations), content_type, sources: [{url, title}]}, warnings: []}. Citation [[n]] is 1-based into output.sources.",
+  "snapshots": [
+    {
+      "company": "NVIDIA Corporation",
+      "ticker": "NVDA",
+      "file": "nvda.json",
+      "http_status": 200,
+      "latency_s": 39.25,
+      "fetched_at": "2026-12-27 01:37:36 CST (UTC+8)",
+      "research_effort": "deep",
+      "content_type": "text",
+      "source_count": 14,
+      "inline_citation_markers": 29,
+      "distinct_sources_cited_inline": 14,
+      "sec_gov_source_count": 3,
+      "fred_source_count": 2,
+      "sec_gov_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+        "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+        "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000038/a2026-annualxreportxwebxfi.pdf"
+      ],
+      "fred_sources": [
+        "https://fred.stlouisfed.org/series/fedfunds",
+        "https://fred.stlouisfed.org/series/DGS10"
+      ],
+      "estimated_cost_usd": "0.110000",
+      "warnings": []
+    },
+    {
+      "company": "Microsoft Corporation",
+      "ticker": "MSFT",
+      "file": "msft.json",
+      "http_status": 200,
+      "latency_s": 46.9,
+      "fetched_at": "2026-12-27 01:38:59 CST (UTC+8)",
+      "research_effort": "deep",
+      "content_type": "text",
+      "source_count": 13,
+      "inline_citation_markers": 22,
+      "distinct_sources_cited_inline": 13,
+      "sec_gov_source_count": 2,
+      "fred_source_count": 0,
+      "sec_gov_sources": [
+        "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+        "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"
+      ],
+      "fred_sources": [],
+      "estimated_cost_usd": "0.110000",
+      "warnings": []
+    },
+    {
+      "company": "Tesla, Inc.",
+      "ticker": "TSLA",
+      "file": "tsla.json",
+      "http_status": 200,
+      "latency_s": 50.72,
+      "fetched_at": "2026-12-27 01:37:48 CST (UTC+8)",
+      "research_effort": "deep",
+      "content_type": "text",
+      "source_count": 23,
+      "inline_citation_markers": 36,
+      "distinct_sources_cited_inline": 23,
+      "sec_gov_source_count": 3,
+      "fred_source_count": 2,
+      "sec_gov_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm",
+        "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm",
+        "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/0001628280-26-066775-index.htm"
+      ],
+      "fred_sources": [
+        "https://fred.stlouisfed.org/series/DFF",
+        "https://fred.stlouisfed.org/graph/?g=6MlI"
+      ],
+      "estimated_cost_usd": "0.110000",
+      "warnings": []
+    }
+  ],
+  "notes": [
+    "MSFT: the first deep call (kept as msft.pass1-stale.json) described the FY2025 10-K and the March 31, 2026 10-Q as latest, but SEC EDGAR shows a FY2026 10-K (filed 2026-07-29) and a 10-Q for the quarter ended 2026-09-30 (filed 2026-10-28). msft.json is a second deep call that named those accession numbers explicitly.",
+    "NVDA: quarterly dollar amounts match the Q3 FY2027 10-Q, but the answer labels the +20% total-revenue and +21% Data Center changes as YoY; the 10-Q shows those are sequential changes (YoY was +103% total revenue and +110% Data Center).",
+    "FRED DGS10: NVDA and the first MSFT call report 5.02% on 2026-12-22, matching the FRED CSV. TSLA and the MSFT retry report 5.04% on 2026-12-24, which is not in the FRED DGS10 CSV downloaded 2026-12-27 (last observation 2026-12-22 = 5.02%).",
+    "Some answers cite third-party mirrors (tako.com, q4cdn, cloudfront) alongside or instead of sec.gov / fred.stlouisfed.org."
+  ]
+}

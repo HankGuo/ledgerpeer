@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ledgerpeer.org/schemas/fintruth-receipt.v1.json",
+  "title": "VerificationReceipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "receipt_version",
+    "receipt_id",
+    "verdict",
+    "confidence",
+    "claim",
+    "company",
+    "fiscal_period",
+    "summary",
+    "citations",
+    "verified_at",
+    "source_mode"
+  ],
+  "properties": {
+    "receipt_version": {
+      "type": "string",
+      "const": "fintruth-receipt/v1"
+    },
+    "receipt_id": {
+      "type": "string",
+      "minLength": 4
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "Verified",
+        "Contradicted",
+        "Stale"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "claim": {
+      "type": "string",
+      "minLength": 1
+    },
+    "company": {
+      "type": "string"
+    },
+    "ticker": {
+      "type": "string"
+    },
+    "fiscal_period": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "evidence_excerpt": {
+      "type": "string"
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "url",
+          "title",
+          "authority",
+          "is_primary"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "title": {
+            "type": "string"
+          },
+          "authority": {
+            "type": "string",
+            "enum": [
+              "SEC_EDGAR",
+              "FRED",
+              "SP_GLOBAL",
+              "OFFICIAL_IR",
+              "SECONDARY"
+            ]
+          },
+          "is_primary": {
+            "type": "boolean"
+          },
+          "filed_date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "age_days": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "staleness": {
+      "type": "object",
+      "properties": {
+        "is_stale": {
+          "type": "boolean"
+        },
+        "max_age_days": {
+          "type": "integer"
+        },
+        "latest_filing_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "age_days": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "verified_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_mode": {
+      "type": "string",
+      "enum": [
+        "snapshot",
+        "cache",
+        "live",
+        "degraded"
+      ]
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

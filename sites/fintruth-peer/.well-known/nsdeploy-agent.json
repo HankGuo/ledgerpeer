@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "fintruth_peer",
+  "front_man": "fintruth_verifier",
+  "available": false,
+  "reason": "This peer exposes a browser-native Neuro SAN network and read-only action bridge; no public MCP facade is hosted."
+}

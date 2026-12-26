@@ -1,0 +1,82 @@
+{
+  "brand": "LedgerPeer Diligence Desk",
+  "networks": [
+    {
+      "name": "ledgerpeer_desk",
+      "front_man": "diligence_coordinator",
+      "hocon": "./ledgerpeer_desk.network.json",
+      "description": "Extract financial claims from filings or pre-cached snapshots, delegate independent verification to FinTruth Peer, and export confirmed audit dossiers.",
+      "tags": [
+        "agentified-website",
+        "finance",
+        "due-diligence",
+        "cross-origin"
+      ],
+      "sample_queries": [
+        "List the available zero-key benchmark snapshots and tell me which peer verifies claims.",
+        "Extract NVIDIA FY2026 and Q3 FY2027 revenue and gross margin claims from the NVDA filing snapshot.",
+        "Ask FinTruth Peer to verify whether NVIDIA Q3 FY2027 total revenue grew +20% YoY.",
+        "Export an immutable audit dossier for NVDA FY2026 with verdict Verified and summary 'Revenue $215.938bn verified against SEC 10-K'."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8082"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the FinTruth Peer origin in allowed_peers, after the visitor agrees on the consent card."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "ledgerpeer_desk",
+    "front_man": "diligence_coordinator",
+    "available": false,
+    "reason": "This is a browser-native agentified workspace; no public MCP facade is hosted."
+  },
+  "theme": {
+    "primary": "#1b4332"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "ledgerpeer_desk",
+        "front_man": "diligence_coordinator",
+        "aliases": [
+          "ledgerpeer_desk",
+          "diligence_coordinator"
+        ],
+        "url": "ledgerpeer_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_snapshots",
+      "extract_filing",
+      "export_audit_dossier"
+    ]
+  }
+}

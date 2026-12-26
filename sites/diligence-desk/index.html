@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="LedgerPeer Diligence Desk — Browser-native Neuro SAN financial due diligence workspace with cross-origin FinTruth Peer verification.">
+    <title>LedgerPeer · Diligence Desk (Site A)</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/ledgerpeer-favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand-lockup">
+          <img src="./assets/ledgerpeer-logo.svg" alt="LedgerPeer" class="brand-logo">
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-subtitle">Diligence Desk</span>
+        </div>
+        <div class="header-badges">
+          <span class="origin-badge">SITE A · ORIGIN 1</span>
+          <span class="macro-chip" title="Official Federal Reserve Economic Data 10Y Treasury Yield">FRED DGS10 · 5.02% (2026-12-22)</span>
+          <a class="peer-link-chip" href="http://127.0.0.1:8082/" target="_blank" rel="noopener">FinTruth Peer (Site B) ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel hero-panel">
+        <p class="eyebrow">Open Agentic Web · MVP Profile 0.3 · Dual-Origin Financial Verification</p>
+        <h1>Diligence Desk</h1>
+        <p>Extract claims from SEC filings and internal diligence notes on <strong>Site A (Diligence Desk)</strong>, redact confidential entities locally in your browser, and delegate independent verification to <strong>Site B (<a href="http://127.0.0.1:8082/" target="_blank" rel="noopener">FinTruth Peer</a>)</strong>. Every cross-origin call enforces explicit consent, strict <code>sly_data</code> allowlisting (<code>company_ticker</code>, <code>fiscal_period</code>), and zero visitor LLM key leakage.</p>
+        <div class="protocol-bar">
+          <span>Protocol exports:</span>
+          <a href="./agent-manifest.json">agent-manifest.json</a>
+          <span>·</span>
+          <a href="./ledgerpeer_desk.network.json">ledgerpeer_desk.network.json</a>
+          <span>·</span>
+          <a href="./links.json">links.json</a>
+          <span>·</span>
+          <a href="./bridge/action-bridge.html">bridge/action-bridge.html</a>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>
+          <span>Zero-Key Judge Mode — Benchmark Snapshots</span>
+          <span class="meta mono">NVDA · MSFT · TSLA · FRED DGS10 5.02% (2026-12-22)</span>
+        </h2>
+        <div id="snapshots-grid" class="grid-3">Loading snapshots…</div>
+      </section>
+
+      <section class="panel">
+        <h2>
+          <span>Extract Filing &amp; Local Edge Privacy Gate</span>
+          <span class="badge badge-delegated">BROWSER-LOCAL REDACTION</span>
+        </h2>
+
+        <form id="extract-form">
+          <div class="field-row">
+            <div>
+              <label for="ticker-input">Ticker (optional)</label>
+              <input id="ticker-input" type="text" placeholder="NVDA, MSFT, TSLA">
+            </div>
+            <div>
+              <label for="url-input">Filing / IR URL (optional)</label>
+              <input id="url-input" type="url" placeholder="https://www.sec.gov/Archives/edgar/data/1045810/...">
+            </div>
+          </div>
+          <div>
+            <label for="text-input">Financial Excerpt or Internal Diligence Note</label>
+            <textarea id="text-input" rows="3" placeholder="Paste earnings text, claim, or confidential diligence note (emails, phone numbers, and codenames are redacted locally before contacting Site B)…"></textarea>
+          </div>
+
+          <div class="privacy-gate-box" id="privacy-gate-panel">
+            <div class="privacy-gate-header">
+              <label class="toggle-label" for="privacy-wasm-toggle">
+                <input id="privacy-wasm-toggle" type="checkbox">
+                <span>Local Edge Privacy Gate (In-Browser WASM · Xenova/distilbert-NER q8)</span>
+              </label>
+              <span id="privacy-gate-badge" class="privacy-badge">Redacted locally in browser (Regex): 0 entities stripped · 0 bytes leaked to Site B</span>
+            </div>
+            <p class="meta" id="privacy-gate-status">Default OFF: 0ms local regex strips emails, phones, and confidential codenames (0 KB extra initial bundle). Toggle ON to dynamically load Transformers.js WASM NER on demand.</p>
+            <div id="privacy-preview" class="privacy-preview" hidden></div>
+            <div class="btn-row">
+              <button type="submit">Extract Claims</button>
+              <button type="button" class="secondary" id="preview-redaction-btn">Preview Local Redaction</button>
+              <button type="button" class="secondary" id="sample-confidential-btn">Load Sample Confidential Note</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="boundary-strip" id="consent-boundary-strip">
+          <div class="boundary-item">
+            <strong>Exact Cross-Origin Peer Target</strong>
+            <span class="mono">http://127.0.0.1:8082/<span class="peer-net-highlight">fintruth_peer</span></span>
+          </div>
+          <div class="boundary-item">
+            <strong>sly_data Allowlist (Default Deny)</strong>
+            <span class="mono">Allowed: company_ticker, fiscal_period · Denied: private notes, PII, keys</span>
+          </div>
+          <div class="boundary-item">
+            <strong>Visitor Key &amp; Router Isolation</strong>
+            <span>Your model key stays in this browser. It is never sent to <code>http://127.0.0.1:8082</code>. · <code>Router: unchanged (caller)</code></span>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 16px;">
+          <div class="work-box">
+            <h3>Site A · Extracted Claims</h3>
+            <div id="extract-output"><p class="meta">Select a benchmark snapshot or submit a filing excerpt above.</p></div>
+          </div>
+          <div class="work-box">
+            <h3>Site B · VerificationReceipt</h3>
+            <div id="receipt-output"><p class="meta">Click "Verify via FinTruth Peer" to receive a primary-source cited receipt.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="assistant" class="panel">
+        <h2>
+          <span>Diligence Desk Browser Agent (Neuro SAN Runtime)</span>
+          <span class="meta mono">ledgerpeer_desk · diligence_coordinator</span>
+        </h2>
+
+        <div class="router-presets-box" id="router-presets-panel">
+          <div class="btn-row" role="group" aria-label="LLM Router Configuration Presets">
+            <button type="button" class="secondary preset-btn active" data-router-preset="zero-key">Zero-Key Judge Mode</button>
+            <button type="button" class="secondary preset-btn" data-router-preset="byok">BYOK (OpenAI / Anthropic / OpenRouter)</button>
+            <button type="button" class="secondary preset-btn" data-router-preset="otari">Mozilla Otari</button>
+            <button type="button" class="secondary preset-btn" data-router-preset="ollama">Local Edge (Ollama)</button>
+          </div>
+          <div class="preset-detail-row">
+            <label for="router-preset-url" style="margin:0;">Active Router Base URL:</label>
+            <input id="router-preset-url" type="text" value="https://api.otari.ai/api/v1" readonly aria-label="Active Router Base URL">
+            <span id="ollama-helper-note" class="ollama-helper" hidden>Run locally with CORS enabled: <code>OLLAMA_ORIGINS="*" ollama serve</code></span>
+          </div>
+          <p class="meta" id="router-preset-note">Zero-Key Judge Mode runs pre-cached SEC/FRED snapshots and direct FinTruth Peer verification without requiring an LLM API key.</p>
+        </div>
+
+        <p class="meta">Your messages and page data go only to the LLM provider you pick in settings. Irreversible audit exports require your confirmation; cross-origin peer calls require Consent Card approval.</p>
+        <p id="assistant-status" role="status">Connecting Diligence Desk runtime…</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings" id="assistant-settings-details">
+              <summary>AI model settings (BYOK / Otari / Local Edge Ollama)</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+
+      <section class="grid-2">
+        <div class="panel">
+          <h2>Confirmed Audit Dossiers</h2>
+          <ul id="dossier-log" class="log-list"><li class="meta">No dossiers exported yet.</li></ul>
+        </div>
+        <div class="panel">
+          <h2>Cross-Origin Protocol Trace &amp; Security Boundary</h2>
+          <ul id="trace-log" class="log-list"><li class="meta">Waiting for activity…</li></ul>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

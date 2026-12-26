@@ -1,0 +1,79 @@
+{
+  "brand": "FinTruth Peer — Independent Financial Verification Node",
+  "networks": [
+    {
+      "name": "fintruth_peer",
+      "front_man": "fintruth_verifier",
+      "hocon": "./fintruth_peer.network.json",
+      "description": "Independently verify financial and macroeconomic claims against SEC EDGAR, S&P Global, and FRED primary filings and return a standardized VerificationReceipt.",
+      "tags": [
+        "agentified-website",
+        "finance",
+        "verification",
+        "peer-node"
+      ],
+      "sample_queries": [
+        "Verify whether NVIDIA FY2026 total revenue was $215.938bn and Data Center revenue was $193.737bn.",
+        "Check if NVIDIA Q3 FY2027 total revenue grew +20% YoY and Data Center revenue grew +21% YoY.",
+        "Verify Tesla FY2025 automotive vs energy generation and storage revenue from SEC filings.",
+        "Can you execute stock trades or give me personalized investment advice?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "FinTruth Peer is a standalone read-only verification node and does not delegate to downstream peers."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "fintruth_peer",
+    "front_man": "fintruth_verifier",
+    "available": false,
+    "reason": "This peer exposes a browser-native Neuro SAN network and read-only action bridge; no public MCP facade is hosted."
+  },
+  "theme": {
+    "primary": "#0f4c5c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "fintruth_peer",
+        "front_man": "fintruth_verifier",
+        "aliases": [
+          "fintruth_peer",
+          "fintruth_verifier"
+        ],
+        "url": "fintruth_peer"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "verify_claim",
+      "check_source_authority"
+    ]
+  }
+}

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="FinTruth Peer — Independent Open Agentic Web financial & macroeconomic verification node backed by SEC EDGAR, S&P Global, and FRED.">
+    <title>FinTruth Peer · Independent Verification Node (Site B)</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/ledgerpeer-favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand-lockup">
+          <span class="brand-logo-wrap">
+            <img src="./assets/ledgerpeer-logo.svg" alt="LedgerPeer" class="brand-logo">
+          </span>
+          <span class="brand-title">FinTruth Peer</span>
+          <span class="network-pill">fintruth_peer</span>
+        </div>
+        <div class="header-badges">
+          <span class="origin-badge">SITE B · READ-ONLY PEER</span>
+          <span class="network-pill">FRED DGS10 · 5.02% (2026-12-22)</span>
+          <a class="desk-link-chip" href="http://127.0.0.1:8081/" target="_blank" rel="noopener">Diligence Desk (Site A) ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel hero-panel">
+        <p class="eyebrow">Public Open Agentic Web Node · Read-Only Primary-Source Oracle</p>
+        <h1>FinTruth Peer</h1>
+        <p>FinTruth Peer is a standalone Open Agentic Web verification node that audits financial and macroeconomic claims against <strong>SEC EDGAR</strong>, <strong>S&amp;P Global</strong>, and <strong>FRED</strong> primary filings, returning a standardized <code>VerificationReceipt</code> (<code>VERIFIED</code> / <code>CONTRADICTED</code> / <code>STALE</code>). Visitor LLM keys never leave the calling browser.</p>
+        <div class="protocol-bar">
+          <span>Protocol exports (CORS *):</span>
+          <a href="./agent-manifest.json">agent-manifest.json</a>
+          <span>·</span>
+          <a href="./fintruth_peer.network.json">fintruth_peer.network.json</a>
+          <span>·</span>
+          <a href="./links.json">links.json</a>
+          <span>·</span>
+          <a href="./bridge/action-bridge.html">bridge/action-bridge.html</a>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>
+          <span>Zero-Key Instant Verification Benchmarks</span>
+          <span class="meta mono">NVDA · MSFT · TSLA · FRED DGS10 5.02% (2026-12-22)</span>
+        </h2>
+        <div id="snapshots-grid" class="grid-3">Loading snapshots…</div>
+      </section>
+
+      <section class="panel">
+        <h2>Direct Claim Verification</h2>
+        <form id="verify-form">
+          <div class="field-row">
+            <div>
+              <label for="ticker-input">Ticker (optional)</label>
+              <input id="ticker-input" type="text" placeholder="NVDA, MSFT, TSLA">
+            </div>
+            <div>
+              <label for="period-input">Fiscal Period (optional)</label>
+              <input id="period-input" type="text" placeholder="FY2026 10-K">
+            </div>
+          </div>
+          <div>
+            <label for="claim-input">Financial or Macroeconomic Claim</label>
+            <textarea id="claim-input" rows="3" required placeholder="e.g. NVIDIA FY2026 total revenue was $215.938bn with Data Center revenue of $193.737bn."></textarea>
+          </div>
+          <div style="margin-top: 12px;">
+            <button type="submit">Verify Claim &amp; Emit Receipt</button>
+          </div>
+        </form>
+        <div id="receipt-output" style="margin-top: 14px;"></div>
+      </section>
+
+      <section id="assistant" class="panel">
+        <h2>
+          <span>FinTruth Peer Browser Agent (Neuro SAN Runtime)</span>
+          <span class="meta mono">fintruth_peer · fintruth_verifier</span>
+        </h2>
+        <p id="assistant-status" role="status">Connecting FinTruth Peer runtime…</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>AI model settings (BYOK / Otari)</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>
+          <span>Integrate FinTruth Peer in Your Own Agentic Website</span>
+          <span class="meta mono">Exact peer URL: &lt;origin&gt;/fintruth_peer</span>
+        </h2>
+        <p>Add this origin to <code>allowed_peers</code> in your <code>agent-manifest.json</code>, include <code>http://127.0.0.1:8082/fintruth_peer</code> (or your deployed origin + <code>/fintruth_peer</code>) in your HOCON agent's <code>tools</code> array, and publish your site's <code>links.json</code> in the exact format used by Site A:</p>
+        <div class="snippet-box">
+          <div class="snippet-head">
+            <span class="mono meta">links.json (identical to Site A published links.json)</span>
+            <button type="button" class="secondary" id="copy-links-btn">Copy links.json</button>
+          </div>
+          <pre id="links-json-snippet">{
+  "version": 1,
+  "networks": {
+    "ledgerpeer_desk": {}
+  }
+}</pre>
+        </div>
+        <p class="meta" style="margin-top: 10px;">Visitor LLM keys never leave the calling browser; only read-only verification actions (<code>verify_claim</code>, <code>check_source_authority</code>) are exposed via FinTruth Peer's action bridge.</p>
+      </section>
+    </main>
+  </body>
+</html>

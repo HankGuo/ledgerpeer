@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "ledgerpeer_desk",
+      "front_man": "diligence_coordinator",
+      "aliases": [
+        "ledgerpeer_desk",
+        "diligence_coordinator"
+      ],
+      "url": "ledgerpeer_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

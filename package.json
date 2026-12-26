@@ -1,0 +1,27 @@
+{
+  "name": "ledgerpeer",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-networks.mjs",
+    "dev": "node server/dev-dual-origin.mjs",
+    "test": "node --test tests/unit.test.mjs tests/integration.test.mjs",
+    "test:unit": "node --test tests/unit.test.mjs",
+    "test:integration": "node --test tests/integration.test.mjs",
+    "test:e2e": "node --test tests/e2e.test.mjs",
+    "check:conformance": "bash scripts/run-conformance.sh",
+    "conformance": "bash scripts/run-conformance.sh",
+    "test:all": "npm run test:unit && npm run test:integration && npm run test:e2e && npm run check:conformance",
+    "configure:origins": "node scripts/configure-origins.mjs",
+    "start": "node server/prod-server.mjs",
+    "start:desk": "SITE_ROLE=desk node server/prod-server.mjs",
+    "start:peer": "SITE_ROLE=peer node server/prod-server.mjs",
+    "vercel-build": "node scripts/vercel-prepare.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "license": "MIT",
+  "description": "LedgerPeer: dual-origin financial & macro fact verification for the Open Agentic Web (Diligence Desk + FinTruth Peer)."
+}

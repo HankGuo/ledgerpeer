@@ -1,0 +1,19 @@
+# Two independent HTTPS origins on one VPS.
+# 1. Point DNS A/AAAA records for both hostnames at the VPS.
+# 2. Configure the site files first:
+#      node scripts/configure-origins.mjs --site-a https://desk.example.com --site-b https://peer.example.com
+# 3. Start both origins (Docker example):
+#      docker build -t ledgerpeer .
+#      docker run -d --name ledgerpeer-desk -e SITE_ROLE=desk -e YOUCOM_API_KEY -p 127.0.0.1:8081:8080 ledgerpeer
+#      docker run -d --name ledgerpeer-peer -e SITE_ROLE=peer -e YOUCOM_API_KEY -p 127.0.0.1:8082:8080 ledgerpeer
+# 4. caddy run --config deploy/Caddyfile.example
+
+desk.example.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8081
+}
+
+peer.example.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8082
+}

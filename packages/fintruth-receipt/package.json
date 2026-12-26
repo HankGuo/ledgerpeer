@@ -1,0 +1,15 @@
+{
+  "name": "@ledgerpeer/fintruth-receipt",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Standardized financial & macro verification receipt normalizer, authority classifier, and staleness validator for Open Agentic Web peers.",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./schema.json": "./schema.json"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

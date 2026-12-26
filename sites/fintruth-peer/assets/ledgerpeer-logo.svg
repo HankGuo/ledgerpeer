@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-labelledby="t d">
+  <title id="t">LedgerPeer</title>
+  <desc id="d">Two independent ledger plates, oxford navy and verification emerald, joined by an archival-gold verification bar.</desc>
+  <rect width="1024" height="1024" fill="#FAF8F4"/>
+  <!-- Origin A plate: Diligence Desk, oxford navy -->
+  <rect x="176" y="208" width="288" height="608" fill="#0F2942"/>
+  <!-- Origin B plate: FinTruth Peer, verification emerald -->
+  <rect x="560" y="208" width="288" height="608" fill="#0D5C4B"/>
+  <!-- Ledger ruling, cut as archival-paper lines -->
+  <g fill="#FAF8F4">
+    <rect x="224" y="304" width="192" height="14"/>
+    <rect x="224" y="372" width="192" height="14"/>
+    <rect x="224" y="440" width="128" height="14"/>
+    <rect x="224" y="600" width="192" height="14"/>
+    <rect x="224" y="668" width="192" height="14"/>
+    <rect x="224" y="736" width="128" height="14"/>
+    <rect x="608" y="304" width="192" height="14"/>
+    <rect x="608" y="372" width="192" height="14"/>
+    <rect x="608" y="440" width="128" height="14"/>
+    <rect x="608" y="600" width="192" height="14"/>
+    <rect x="608" y="668" width="192" height="14"/>
+    <rect x="608" y="736" width="128" height="14"/>
+  </g>
+  <!-- Verification / balance bar, archival gold, crossing both plates -->
+  <rect x="128" y="488" width="768" height="48" fill="#B88A44"/>
+  <!-- Interlock nodes where the bar meets each plate -->
+  <rect x="296" y="480" width="64" height="64" fill="#B88A44"/>
+  <rect x="664" y="480" width="64" height="64" fill="#B88A44"/>
+  <rect x="312" y="496" width="32" height="32" fill="#FAF8F4"/>
+  <rect x="680" y="496" width="32" height="32" fill="#FAF8F4"/>
+</svg>

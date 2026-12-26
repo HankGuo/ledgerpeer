@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "fintruth_peer",
+      "front_man": "fintruth_verifier",
+      "aliases": [
+        "fintruth_peer",
+        "fintruth_verifier"
+      ],
+      "url": "fintruth_peer"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
