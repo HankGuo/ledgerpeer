@@ -16,8 +16,8 @@ class DiligenceSiteActions {
         return {
           ok: true,
           desk_origin: window.location.origin,
-          peer_origin: "http://127.0.0.1:8082",
-          peer_link: "http://127.0.0.1:8082/",
+          peer_origin: "https://fintruth-peer.vercel.app",
+          peer_link: "https://fintruth-peer.vercel.app/",
           snapshots: data.snapshots || []
         };
       }

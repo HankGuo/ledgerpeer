@@ -21,7 +21,7 @@
         <div class="header-badges">
           <span class="origin-badge">SITE A · ORIGIN 1</span>
           <span class="macro-chip" title="Official Federal Reserve Economic Data 10Y Treasury Yield">FRED DGS10 · 5.02% (2026-12-22)</span>
-          <a class="peer-link-chip" href="http://127.0.0.1:8082/" target="_blank" rel="noopener">FinTruth Peer (Site B) ↗</a>
+          <a class="peer-link-chip" href="https://fintruth-peer.vercel.app/" target="_blank" rel="noopener">FinTruth Peer (Site B) ↗</a>
         </div>
       </div>
     </header>
@@ -30,7 +30,7 @@
       <section class="panel hero-panel">
         <p class="eyebrow">Open Agentic Web · MVP Profile 0.3 · Dual-Origin Financial Verification</p>
         <h1>Diligence Desk</h1>
-        <p>Extract claims from SEC filings and internal diligence notes on <strong>Site A (Diligence Desk)</strong>, redact confidential entities locally in your browser, and delegate independent verification to <strong>Site B (<a href="http://127.0.0.1:8082/" target="_blank" rel="noopener">FinTruth Peer</a>)</strong>. Every cross-origin call enforces explicit consent, strict <code>sly_data</code> allowlisting (<code>company_ticker</code>, <code>fiscal_period</code>), and zero visitor LLM key leakage.</p>
+        <p>Extract claims from SEC filings and internal diligence notes on <strong>Site A (Diligence Desk)</strong>, redact confidential entities locally in your browser, and delegate independent verification to <strong>Site B (<a href="https://fintruth-peer.vercel.app/" target="_blank" rel="noopener">FinTruth Peer</a>)</strong>. Every cross-origin call enforces explicit consent, strict <code>sly_data</code> allowlisting (<code>company_ticker</code>, <code>fiscal_period</code>), and zero visitor LLM key leakage.</p>
         <div class="protocol-bar">
           <span>Protocol exports:</span>
           <a href="./agent-manifest.json">agent-manifest.json</a>
@@ -94,7 +94,7 @@
         <div class="boundary-strip" id="consent-boundary-strip">
           <div class="boundary-item">
             <strong>Exact Cross-Origin Peer Target</strong>
-            <span class="mono">http://127.0.0.1:8082/<span class="peer-net-highlight">fintruth_peer</span></span>
+            <span class="mono">https://fintruth-peer.vercel.app/<span class="peer-net-highlight">fintruth_peer</span></span>
           </div>
           <div class="boundary-item">
             <strong>sly_data Allowlist (Default Deny)</strong>
@@ -102,7 +102,7 @@
           </div>
           <div class="boundary-item">
             <strong>Visitor Key &amp; Router Isolation</strong>
-            <span>Your model key stays in this browser. It is never sent to <code>http://127.0.0.1:8082</code>. · <code>Router: unchanged (caller)</code></span>
+            <span>Your model key stays in this browser. It is never sent to <code>https://fintruth-peer.vercel.app</code>. · <code>Router: unchanged (caller)</code></span>
           </div>
         </div>
 

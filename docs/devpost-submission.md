@@ -1,6 +1,6 @@
 # LedgerPeer — Devpost submission draft
 
-Ready-to-paste fields for the Open Agentic Web Challenge. Replace the placeholder URLs after deployment.
+Ready-to-paste fields for the Open Agentic Web Challenge. Live production HTTPS origins verified with official conformance checks.
 
 ## Project Title
 
@@ -12,8 +12,8 @@ Two independent agentic sites verify financial and macro claims against SEC, S&P
 
 ## Links
 
-- Live Site A (Diligence Desk): `<ORIGIN_A>`
-- Live Site B (FinTruth Peer): `<ORIGIN_B>`
+- Live Site A (Diligence Desk): `https://ledgerpeer-desk.vercel.app`
+- Live Site B (FinTruth Peer): `https://fintruth-peer.vercel.app`
 - Source code: `<REPOSITORY_URL>`
 - Demo video (< 2 minutes): `<VIDEO_URL>`
 
@@ -100,8 +100,8 @@ Otari's OpenAI-compatible endpoint made it easy to offer a default router withou
 Add these rows to the directory table, matching the existing column format:
 
 ```markdown
-|<ORIGIN_B>/|FinTruth Peer| Public read-only verification node for financial and macro claims. Returns Verified / Contradicted / Stale receipts with SEC EDGAR, S&P Global and FRED citations. Callable by peers through its action bridge.| <TEAM_NAME> | [Link](<ORIGIN_B>/fintruth_peer) |
-|<ORIGIN_A>/|LedgerPeer Diligence Desk| Extracts financial claims from filings, redacts confidential notes locally in the browser, and delegates verification to FinTruth Peer on a separate origin after visitor consent.| <TEAM_NAME> | [Link](<ORIGIN_A>/ledgerpeer_desk) |
+|https://fintruth-peer.vercel.app/|FinTruth Peer| Public read-only verification node for financial and macro claims. Returns Verified / Contradicted / Stale receipts with SEC EDGAR, S&P Global and FRED citations. Callable by peers through its action bridge.| <TEAM_NAME> | [Link](https://fintruth-peer.vercel.app/fintruth_peer) |
+|https://ledgerpeer-desk.vercel.app/|LedgerPeer Diligence Desk| Extracts financial claims from filings, redacts confidential notes locally in the browser, and delegates verification to FinTruth Peer on a separate origin after visitor consent.| <TEAM_NAME> | [Link](https://ledgerpeer-desk.vercel.app/ledgerpeer_desk) |
 ```
 
 Suggested PR title: `Add FinTruth Peer and LedgerPeer Diligence Desk to agentic websites`

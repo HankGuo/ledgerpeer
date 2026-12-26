@@ -1,6 +1,6 @@
 // Read-only bridge actions exposed by Site A (never shares export_audit_dossier).
 class DiligenceBridgeActions {
-  static CALLERS = ["http://127.0.0.1:8082"];
+  static CALLERS = ["https://fintruth-peer.vercel.app"];
 
   static registerActions(actions) {
     actions.register({

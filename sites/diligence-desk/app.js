@@ -1,6 +1,6 @@
 import { runPrivacyGate } from "./privacy-gate.js";
 
-const PEER_ORIGIN = "http://127.0.0.1:8082";
+const PEER_ORIGIN = "https://fintruth-peer.vercel.app";
 const snapshotsGrid = document.querySelector("#snapshots-grid");
 const extractOutput = document.querySelector("#extract-output");
 const receiptOutput = document.querySelector("#receipt-output");

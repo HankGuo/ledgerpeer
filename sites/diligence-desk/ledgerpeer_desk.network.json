@@ -16,7 +16,7 @@
     "version": 1
   },
   "link_labels": {
-    "http://127.0.0.1:8082/fintruth_peer": "FinTruth Peer"
+    "https://fintruth-peer.vercel.app/fintruth_peer": "FinTruth Peer"
   },
   "commondefs": {
     "replacement_strings": {
@@ -58,13 +58,13 @@
           ]
         }
       },
-      "instructions": "\nYou are the assistant on the {site_name} website. You help analysts and reviewers extract claims from company filings, verify them via the independent FinTruth Peer origin, and export confirmed audit dossiers.\n{grounding_rules}\nHow to work:\n- Delegate filing extraction and snapshot listing to claim_extractor, or call website_list_snapshots and website_extract_filing directly.\n- For independent SEC EDGAR / S&P Global / FRED verification, ask http://127.0.0.1:8082/fintruth_peer with a concise claim under 140 characters.\n- When the visitor asks to export or record an immutable audit dossier, call website_export_audit_dossier directly (the browser shows the confirmation dialog).\n{partner_rules}\n{cruse_rules}\n",
+      "instructions": "\nYou are the assistant on the {site_name} website. You help analysts and reviewers extract claims from company filings, verify them via the independent FinTruth Peer origin, and export confirmed audit dossiers.\n{grounding_rules}\nHow to work:\n- Delegate filing extraction and snapshot listing to claim_extractor, or call website_list_snapshots and website_extract_filing directly.\n- For independent SEC EDGAR / S&P Global / FRED verification, ask https://fintruth-peer.vercel.app/fintruth_peer with a concise claim under 140 characters.\n- When the visitor asks to export or record an immutable audit dossier, call website_export_audit_dossier directly (the browser shows the confirmation dialog).\n{partner_rules}\n{cruse_rules}\n",
       "tools": [
         "claim_extractor",
         "website_list_snapshots",
         "website_extract_filing",
         "website_export_audit_dossier",
-        "http://127.0.0.1:8082/fintruth_peer"
+        "https://fintruth-peer.vercel.app/fintruth_peer"
       ]
     },
     {

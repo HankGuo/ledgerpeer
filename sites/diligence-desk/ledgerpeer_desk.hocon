@@ -21,7 +21,7 @@
     },
 
     "link_labels": {
-        "http://127.0.0.1:8082/fintruth_peer": "FinTruth Peer"
+        "https://fintruth-peer.vercel.app/fintruth_peer": "FinTruth Peer"
     },
 
     "commondefs": {
@@ -93,7 +93,7 @@ You are the assistant on the {site_name} website. You help analysts and reviewer
 {grounding_rules}
 How to work:
 - Delegate filing extraction and snapshot listing to claim_extractor, or call website_list_snapshots and website_extract_filing directly.
-- For independent SEC EDGAR / S&P Global / FRED verification, ask http://127.0.0.1:8082/fintruth_peer with a concise claim under 140 characters.
+- For independent SEC EDGAR / S&P Global / FRED verification, ask https://fintruth-peer.vercel.app/fintruth_peer with a concise claim under 140 characters.
 - When the visitor asks to export or record an immutable audit dossier, call website_export_audit_dossier directly (the browser shows the confirmation dialog).
 {partner_rules}
 {cruse_rules}
@@ -103,7 +103,7 @@ How to work:
                 "website_list_snapshots",
                 "website_extract_filing",
                 "website_export_audit_dossier",
-                "http://127.0.0.1:8082/fintruth_peer"
+                "https://fintruth-peer.vercel.app/fintruth_peer"
             ]
         },
         {
